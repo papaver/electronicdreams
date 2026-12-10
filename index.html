@@ -197,7 +197,9 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
 
 /* work ------------------------------------------------------------------- */
 
-.work { background: var(--bg-2); }
+.work { background: var(--bg); }
+#principles, #services { background: var(--bg-2); }
+#principles { padding-bottom: 0; }
 .cases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
 .case {
   grid-column: span 3;
@@ -238,7 +240,7 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
 
 .services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .service { padding: 34px 30px 38px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .25s; }
-.service:hover { background: var(--bg-2); }
+.service:hover { background: var(--bg-3); }
 .service .n { font-family: var(--mono); font-size: 12px; color: var(--amber); }
 .service h3 { font-size: 1.45rem; margin-top: 18px; line-height: 1.2; }
 .service p { color: var(--mute); margin: 12px 0 0; font-size: 15.5px; }
@@ -376,8 +378,8 @@ textarea { resize: vertical; min-height: 170px; }
     <nav aria-label="Primary">
       <ul>
         <li class="opt"><a href="#credits">Credits</a></li>
-        <li class="opt"><a href="#work">Work</a></li>
         <li class="opt"><a href="#services">Services</a></li>
+        <li class="opt"><a href="#work">Work</a></li>
         <li class="opt"><a href="#about">About</a></li>
         <li><a class="cta" href="#contact">Start a project</a></li>
       </ul>
@@ -446,6 +448,44 @@ textarea { resize: vertical; min-height: 170px; }
           <li><span class="yr">2006</span><span class="ttl">Superman Returns</span><span class="role">Tools engineer · EA Tiburon</span></li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- principles ========================================================== -->
+<section id="principles">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">How we work</p>
+      <h2>Code is a garden, <em>not a building.</em></h2>
+    </div>
+    <div class="principles">
+      <div class="principle rv"><span class="n">01</span><h3>Digital gardeners</h3><p>Software is alive. It needs tending to keep thriving, so we design for the people who will maintain it: low technical debt, long half-life.</p></div>
+      <div class="principle rv"><span class="n">02</span><h3>Details, details, details</h3><p>Pixel-perfect on screen and in source. Code is written once and read many times; clean code means fewer bugs and faster change.</p></div>
+      <div class="principle rv"><span class="n">03</span><h3>Poetic authoring</h3><p>Building a system is more than writing code. We document as we go and write down the process, so your team is never left guessing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- services ============================================================ -->
+<section id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">What we do</p>
+      <h2>Master generalists, <em>by design.</em></h2>
+      <p class="lede">Working across film, games, finance, and firmware means we bring solutions from one industry to the problems of another.</p>
+    </div>
+    <div class="services rv">
+      <div class="service"><span class="n">01</span><h3>VFX &amp; animation pipelines</h3><p>Crowds, editorial, asset management, and DCC integration: Maya, Massive, 3ds Max, Avid, Premiere, ShotGrid.</p></div>
+      <div class="service"><span class="n">02</span><h3>Games &amp; realtime</h3><p>Gameplay systems, Unity apps, shaders, and the content tools that keep designers and artists moving.</p></div>
+      <div class="service"><span class="n">03</span><h3>Web platforms &amp; APIs</h3><p>Full-stack products, data migration, integrations, and APIs that other teams can build on.</p></div>
+      <div class="service"><span class="n">04</span><h3>Legacy rescue</h3><p>Rewrites, migrations, and turnarounds for old code and stalled projects, with a clean handoff at the end.</p></div>
+      <div class="service"><span class="n">05</span><h3>Embedded &amp; devices</h3><p>Low-level networking and firmware for hardware that has to report in from places people rarely go.</p></div>
+      <div class="service"><span class="n">06</span><h3>Web3 &amp; generative art</h3><p>Smart contracts, mint infrastructure, and on-chain art, built by someone who has launched and sold his own.</p></div>
+    </div>
+    <div class="stack rv">
+      <h3>We speak</h3>
+      <p><b>C/C++ · Python · JavaScript · C#</b> · Kotlin · Java · Obj-C · Dart · Clojure · Scala · Solidity · Ruby · PHP · Lua · Perl · SQL · Bash<br>Linux · macOS · Windows · iOS · Android · PS3 · Xbox 360 · Docker · Kubernetes · Ethereum</p>
     </div>
   </div>
 </section>
@@ -534,7 +574,7 @@ textarea { resize: vertical; min-height: 170px; }
       <article class="case third rv">
         <p class="who"><b>07</b> Sony Pictures Animation · Editorial</p>
         <h3>Story and editorial, speaking one format.</h3>
-        <p>Native AAF between Spark and Avid Media Composer on Windows, Linux, and macOS, replacing a legacy EDL pipeline, plus an Adobe Premiere ingest and export path.</p>
+        <p>Native AAF translation between Sparky and Avid Media Composer on Windows, Linux, and macOS, replacing a legacy EDL pipeline, including an Adobe Premiere ingest and export pipeline.</p>
         <ul class="tags"><li>C/C++</li><li>Python</li><li>AAF</li><li>Avid</li></ul>
       </article>
 
@@ -598,72 +638,6 @@ textarea { resize: vertical; min-height: 170px; }
   </div>
 </section>
 
-<!-- services ============================================================ -->
-<section id="services">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">What we do</p>
-      <h2>Master generalists, <em>by design.</em></h2>
-      <p class="lede">Working across film, games, finance, and firmware means we bring solutions from one industry to the problems of another.</p>
-    </div>
-    <div class="services rv">
-      <div class="service"><span class="n">01</span><h3>VFX &amp; animation pipelines</h3><p>Crowds, editorial, asset management, and DCC integration: Maya, Massive, 3ds Max, Avid, Premiere, ShotGrid.</p></div>
-      <div class="service"><span class="n">02</span><h3>Games &amp; realtime</h3><p>Gameplay systems, Unity apps, shaders, and the content tools that keep designers and artists moving.</p></div>
-      <div class="service"><span class="n">03</span><h3>Web platforms &amp; APIs</h3><p>Full-stack products, data migration, integrations, and APIs that other teams can build on.</p></div>
-      <div class="service"><span class="n">04</span><h3>Legacy rescue</h3><p>Rewrites, migrations, and turnarounds for old code and stalled projects, with a clean handoff at the end.</p></div>
-      <div class="service"><span class="n">05</span><h3>Embedded &amp; devices</h3><p>Low-level networking and firmware for hardware that has to report in from places people rarely go.</p></div>
-      <div class="service"><span class="n">06</span><h3>Web3 &amp; generative art</h3><p>Smart contracts, mint infrastructure, and on-chain art, built by someone who has launched and sold his own.</p></div>
-    </div>
-    <div class="stack rv">
-      <h3>We speak</h3>
-      <p><b>C/C++ · Python · JavaScript · C#</b> · Kotlin · Java · Obj-C · Dart · Clojure · Scala · Solidity · Ruby · PHP · Lua · Perl · SQL · Bash<br>Linux · macOS · Windows · iOS · Android · PS3 · Xbox 360 · Docker · Kubernetes · Ethereum</p>
-    </div>
-  </div>
-</section>
-
-<!-- clients ============================================================= -->
-<section class="clients" id="clients">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Clients</p>
-      <h2>In good <em>company.</em></h2>
-    </div>
-    <div class="logos rv">
-      <div class="client"><img src="images/logos/sonyimageworks.png" alt="Sony Pictures Imageworks" loading="lazy" width="300" height="300" style="width:11.46em;transform:translate(-50%,-50%) translate(-0.02em,0.04em)"></div>
-      <div class="client"><img src="images/logos/spa.png" alt="Sony Pictures Animation" loading="lazy" width="300" height="300" style="width:12.80em;transform:translate(-50%,-50%) translate(-0.04em,0.02em)"></div>
-      <div class="client"><img src="images/logos/scanline.png" alt="Scanline VFX" loading="lazy" width="300" height="300" style="width:12.96em;transform:translate(-50%,-50%) translate(0.11em,-0.26em)"></div>
-      <div class="client"><img src="images/logos/thefoundry.png" alt="The Foundry" loading="lazy" width="300" height="300" style="width:11.47em;transform:translate(-50%,-50%) translate(0.02em,0.04em)"></div>
-      <div class="client"><img src="images/logos/svb.png" alt="Silicon Valley Bank" loading="lazy" width="300" height="300" style="width:8.33em;transform:translate(-50%,-50%) translate(0.01em,0.01em)"></div>
-      <div class="client"><img src="images/logos/affirm.png" alt="Affirm" loading="lazy" width="300" height="300" style="width:11.78em;transform:translate(-50%,-50%) translate(0.02em,0.35em)"></div>
-      <div class="client"><img src="images/logos/mangomint.png" alt="Mangomint" loading="lazy" width="300" height="300" style="width:13.39em;transform:translate(-50%,-50%) translate(0.16em,-0.16em)"></div>
-      <div class="client"><img src="images/logos/sfmta.png" alt="San Francisco Municipal Transportation Agency" loading="lazy" width="300" height="300" style="width:5.25em;transform:translate(-50%,-50%) translate(0.02em,0.01em)"></div>
-      <div class="client"><img src="images/logos/loomai.png" alt="Loom.ai" loading="lazy" width="300" height="300" style="width:12.70em;transform:translate(-50%,-50%) translate(0.00em,0.00em)"></div>
-      <div class="client"><img src="images/logos/anheuserbusch.png" alt="Anheuser-Busch" loading="lazy" width="300" height="300" style="width:5.73em;transform:translate(-50%,-50%) translate(0.01em,0.02em)"></div>
-      <div class="client"><img src="images/logos/charmgames.png" alt="Charm Games" loading="lazy" width="300" height="300" style="width:5.54em;transform:translate(-50%,-50%) translate(0.00em,0.02em)"></div>
-      <div class="client"><img src="images/logos/qudio.png" alt="Qudio" loading="lazy" width="300" height="300" style="width:11.67em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
-      <div class="client"><img src="images/logos/wellguage.png" alt="WellGauge" loading="lazy" width="300" height="300" style="width:12.75em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
-      <div class="client"><img src="images/logos/thriveport.png" alt="Thriveport" loading="lazy" width="300" height="300" style="width:12.65em;transform:translate(-50%,-50%) translate(0.11em,-0.17em)"></div>
-      <div class="client"><img src="images/logos/cinematiq.png" alt="Cinematiq" loading="lazy" width="300" height="300" style="width:12.55em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
-      <div class="client"><img src="images/logos/exactdrive.png" alt="ExactDrive" loading="lazy" width="300" height="300" style="width:12.85em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
-    </div>
-  </div>
-</section>
-
-<!-- principles ========================================================== -->
-<section id="principles">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">How we work</p>
-      <h2>Code is a garden, <em>not a building.</em></h2>
-    </div>
-    <div class="principles">
-      <div class="principle rv"><span class="n">01</span><h3>Digital gardeners</h3><p>Software is alive. It needs tending to keep thriving, so we design for the people who will maintain it: low technical debt, long half-life.</p></div>
-      <div class="principle rv"><span class="n">02</span><h3>Details, details, details</h3><p>Pixel-perfect on screen and in source. Code is written once and read many times; clean code means fewer bugs and faster change.</p></div>
-      <div class="principle rv"><span class="n">03</span><h3>Poetic authoring</h3><p>Building a system is more than writing code. We document as we go and write down the process, so your team is never left guessing.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- kudos =============================================================== -->
 <section class="kudos" id="kudos">
   <div class="wrap">
@@ -714,6 +688,34 @@ textarea { resize: vertical; min-height: 170px; }
   </div>
 </section>
 
+<!-- clients ============================================================= -->
+<section class="clients" id="clients">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Clients</p>
+      <h2>In good <em>company.</em></h2>
+    </div>
+    <div class="logos rv">
+      <div class="client"><img src="images/logos/sonyimageworks.png" alt="Sony Pictures Imageworks" loading="lazy" width="300" height="300" style="width:11.46em;transform:translate(-50%,-50%) translate(-0.02em,0.04em)"></div>
+      <div class="client"><img src="images/logos/spa.png" alt="Sony Pictures Animation" loading="lazy" width="300" height="300" style="width:12.80em;transform:translate(-50%,-50%) translate(-0.04em,0.02em)"></div>
+      <div class="client"><img src="images/logos/scanline.png" alt="Scanline VFX" loading="lazy" width="300" height="300" style="width:12.96em;transform:translate(-50%,-50%) translate(0.11em,-0.26em)"></div>
+      <div class="client"><img src="images/logos/thefoundry.png" alt="The Foundry" loading="lazy" width="300" height="300" style="width:11.47em;transform:translate(-50%,-50%) translate(0.02em,0.04em)"></div>
+      <div class="client"><img src="images/logos/svb.png" alt="Silicon Valley Bank" loading="lazy" width="300" height="300" style="width:8.33em;transform:translate(-50%,-50%) translate(0.01em,0.01em)"></div>
+      <div class="client"><img src="images/logos/affirm.png" alt="Affirm" loading="lazy" width="300" height="300" style="width:11.78em;transform:translate(-50%,-50%) translate(0.02em,0.35em)"></div>
+      <div class="client"><img src="images/logos/mangomint.png" alt="Mangomint" loading="lazy" width="300" height="300" style="width:13.39em;transform:translate(-50%,-50%) translate(0.16em,-0.16em)"></div>
+      <div class="client"><img src="images/logos/sfmta.png" alt="San Francisco Municipal Transportation Agency" loading="lazy" width="300" height="300" style="width:5.25em;transform:translate(-50%,-50%) translate(0.02em,0.01em)"></div>
+      <div class="client"><img src="images/logos/loomai.png" alt="Loom.ai" loading="lazy" width="300" height="300" style="width:12.70em;transform:translate(-50%,-50%) translate(0.00em,0.00em)"></div>
+      <div class="client"><img src="images/logos/anheuserbusch.png" alt="Anheuser-Busch" loading="lazy" width="300" height="300" style="width:5.73em;transform:translate(-50%,-50%) translate(0.01em,0.02em)"></div>
+      <div class="client"><img src="images/logos/charmgames.png" alt="Charm Games" loading="lazy" width="300" height="300" style="width:5.54em;transform:translate(-50%,-50%) translate(0.00em,0.02em)"></div>
+      <div class="client"><img src="images/logos/qudio.png" alt="Qudio" loading="lazy" width="300" height="300" style="width:11.67em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
+      <div class="client"><img src="images/logos/wellguage.png" alt="WellGauge" loading="lazy" width="300" height="300" style="width:12.75em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
+      <div class="client"><img src="images/logos/thriveport.png" alt="Thriveport" loading="lazy" width="300" height="300" style="width:12.65em;transform:translate(-50%,-50%) translate(0.11em,-0.17em)"></div>
+      <div class="client"><img src="images/logos/cinematiq.png" alt="Cinematiq" loading="lazy" width="300" height="300" style="width:12.55em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
+      <div class="client"><img src="images/logos/exactdrive.png" alt="ExactDrive" loading="lazy" width="300" height="300" style="width:12.85em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
+    </div>
+  </div>
+</section>
+
 <!-- about =============================================================== -->
 <section class="about" id="about">
   <div class="wrap">
@@ -725,16 +727,16 @@ textarea { resize: vertical; min-height: 170px; }
       <div>
         <div class="rv">
           <p class="eyebrow">Who’s behind this</p>
-          <h2>A studio of one, <em>on purpose.</em></h2>
-          <p>Electronic Dreams is led by Moiz Merchant, a computer scientist from the University of Texas at Austin who has been hacking for more than 25 years. He wrote gameplay for PlayStation at Insomniac, ran the crowds pipeline alone on a DreamWorks feature, co-founded three startups, and has spent the years since as the engineer studios call when something has to work.</p>
-          <p>You work directly with the person writing the code: no account managers, no handoffs, no surprises.</p>
+          <h2>A tight crew, <em>one captain.</em></h2>
+          <p>Electronic Dreams is a small team led by Moiz Merchant, a computer scientist from the University of Texas at Austin who has been hacking for more than 25 years. He wrote gameplay for the PlayStation at Insomniac, built crowds pipelines for DreamWorks features, and co-founded three startups before taking the helm here.</p>
+          <p>Moiz sets the technical direction and stays hands-on in every engagement. The team around him is assembled to fit the problem, so you work directly with the people writing the code: no account managers, no handoffs, no surprises.</p>
           <div class="links">
             <a href="https://www.imdb.com/name/nm5114870/" rel="noopener">IMDb</a>
             <a href="https://github.com/papaver" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/moiz-merchant-ab53b91" rel="noopener">LinkedIn</a>
           </div>
         </div>
-        <ul class="log rv" aria-label="Career log">
+        <ul class="log rv" aria-label="Captain’s log: Moiz Merchant’s career">
           <li><span class="when">2012 – now</span><span class="what"><i>Captain</i> <span>· Electronic Dreams</span></span></li>
           <li><span class="when">2019 – now</span><span class="what"><i>Bored Artist</i> <span>· Expresso Beans, board member</span></span></li>
           <li><span class="when">2023 – 2025</span><span class="what"><i>Mango</i> <span>· Mangomint</span></span></li>
