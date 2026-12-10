@@ -226,6 +226,35 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
 .case a.more:hover { text-decoration: underline; }
 .more-row { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; }
 .case .more-row a.more { margin-top: 0; }
+.case { position: relative; overflow: hidden; }
+.kudo-btn, .kudo-close {
+  font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--amber); background: none; border: 1px solid rgba(255, 179, 71, .4); border-radius: 999px;
+  padding: 10px 14px; margin-top: 20px; align-self: flex-start; cursor: pointer; text-align: left; line-height: 1.4;
+  transition: background .2s, color .2s;
+}
+.kudo-btn:hover, .kudo-close:hover { background: var(--amber); color: var(--bg); }
+.kudo-panel {
+  position: absolute; inset: 0; z-index: 2; background: var(--bg-2);
+  padding: clamp(26px, 3.2vw, 40px); display: flex; flex-direction: column; overflow-y: auto;
+  transform: translateY(102%); visibility: hidden;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s;
+}
+.case.kudo-open .kudo-panel { transform: none; visibility: visible; transition-delay: 0s; }
+.kudo-body { margin: auto 0; display: grid; gap: 26px; }
+.kudo-panel figure { margin: 0; }
+.kudo-panel blockquote { margin: 0; }
+.case .kudo-panel blockquote p { margin: 0; color: var(--ink); font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.4; letter-spacing: -.01em; }
+.case.third .kudo-panel blockquote p { font-size: 1rem; }
+.kudo-panel figcaption { margin-top: 14px; font-size: 14px; }
+.kudo-panel figcaption b { display: block; font-weight: 600; }
+.kudo-panel figcaption span { color: var(--mute); font-size: 13px; }
+.kudo-close { margin-top: 22px; flex: none; }
+.kudo-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; flex: none; }
+.kudo-foot button { margin-top: 0; }
+.kudo-body.cycle figure { display: none; }
+.kudo-body.cycle figure.on { display: block; }
+@media (prefers-reduced-motion: reduce) { .kudo-panel { transition: none; } }
 @media (max-width: 980px) { .case, .case.third { grid-column: span 3; } }
 @media (max-width: 680px) { .case, .case.third { grid-column: span 6; } }
 
@@ -430,7 +459,7 @@ textarea { resize: vertical; min-height: 170px; }
           <li><span class="yr">2026</span><span class="ttl">GOAT</span><span class="role">Editorial technology · Sony Pictures Animation</span></li>
           <li><span class="yr">2025</span><span class="ttl">KPop Demon Hunters</span><span class="badge win">Oscar winner</span><span class="role">Editorial technology · Sony Pictures Animation</span></li>
           <li><span class="yr">2025</span><span class="ttl">Fixed</span><span class="role">Editorial technology · Sony Pictures Animation</span></li>
-          <li><span class="yr">2023</span><span class="ttl">Spider-Man: Across the Spider-Verse</span><span class="badge">Oscar nominee</span><span class="role">Editorial technology · Sony Pictures Animation</span></li>
+          <li><span class="yr">2023</span><span class="ttl">Spider-Man: Across the Spider-Verse</span><span class="badge">Oscar nominee</span><span class="role">Editorial technology · Sony Pictures Imageworks</span></li>
           <li><span class="yr">2023</span><span class="ttl">Agent Elvis</span><span class="role">Editorial technology · Sony Pictures Animation</span></li>
           <li><span class="yr">2014</span><span class="ttl">300: Rise of an Empire</span><span class="role">Crowd TD · Scanline VFX</span></li>
           <li><span class="yr">2011</span><span class="ttl">Kung Fu Panda 2</span><span class="role">Crowd technical director · DreamWorks Animation</span></li>
@@ -509,6 +538,14 @@ textarea { resize: vertical; min-height: 170px; }
           <div><b>2</b><span>artists</span></div>
         </div>
         <ul class="tags"><li>C/C++</li><li>Python</li><li>OpenMaya</li><li>MaxScript</li><li>PyQt</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-01">Kudos · Dan Warom &amp; Laszlo Sebo <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-01">
+          <div class="kudo-body">
+            <figure><blockquote><p>“Put down the mouse and pick up the phone. Don’t look any further, you’ve found your guy.”</p></blockquote><figcaption><b>Dan Warom</b><span>3D Lead / Crowd Supervisor, The Mill</span></figcaption></figure>
+            <figure><blockquote><p>“The APIs he ended up writing are some of the cleanest I have worked with and integrated into our core quickly.”</p></blockquote><figcaption><b>Laszlo Sebo</b><span>Pipeline engineer, Scanline VFX</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case rv">
@@ -520,6 +557,13 @@ textarea { resize: vertical; min-height: 170px; }
           <div><b>12+</b><span>films running on it</span></div>
         </div>
         <ul class="tags"><li>Python</li><li>JavaScript</li><li>Less</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-02">Kudos · Rosa Camp <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-02">
+          <div class="kudo-body">
+            <figure><blockquote><p>“He created a solid application that was easy to integrate into our pipeline. His quick turnaround and excellent communication facilitated fast releases which kept production teams happy.”</p></blockquote><figcaption><b>Rosa Camp</b><span>Senior Software Engineer, Sony Pictures Imageworks</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case rv">
@@ -557,6 +601,13 @@ textarea { resize: vertical; min-height: 170px; }
           <div><b>6</b><span>shows on the plug-ins</span></div>
         </div>
         <ul class="tags"><li>C/C++</li><li>Python</li><li>Massive</li><li>OpenMaya</li><li>OpenGL</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-05">Kudos · Dan Warom <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-05">
+          <div class="kudo-body">
+            <figure><blockquote><p>“His technical aptitude is second to none. He never hit a challenge he couldn’t surmount.”</p></blockquote><figcaption><b>Dan Warom</b><span>3D Lead / Crowd Supervisor, The Mill</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case rv">
@@ -576,6 +627,14 @@ textarea { resize: vertical; min-height: 170px; }
         <h3>Story and editorial, speaking one format.</h3>
         <p>Native AAF translation between Sparky and Avid Media Composer on Windows, Linux, and macOS, replacing a legacy EDL pipeline, including an Adobe Premiere ingest and export pipeline.</p>
         <ul class="tags"><li>C/C++</li><li>Python</li><li>AAF</li><li>Avid</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-07">Kudos · Yiotis Katsambas +1 <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-07">
+          <div class="kudo-body">
+            <figure><blockquote><p>“He is a coding machine that never fails to impress. Give him any task, small or large, simple or complex, and he will exceed any expectations in getting that problem resolved.”</p></blockquote><figcaption><b>Yiotis Katsambas</b><span>SVP of Technology, Skydance Animation</span></figcaption></figure>
+            <figure><blockquote><p>“His exceptional coding skills, collaborative spirit, and problem-solving abilities were invaluable assets to our development team.”</p></blockquote><figcaption><b>Chris Kessler</b><span>Software Engineer, Sony Pictures Animation</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case third rv">
@@ -583,6 +642,14 @@ textarea { resize: vertical; min-height: 170px; }
         <h3>One click to move a business onto a new platform.</h3>
         <p>A migration pipeline that syncs appointments and client data from external platforms, plus the triage process and containerized test setup around it.</p>
         <ul class="tags"><li>JavaScript</li><li>Kotlin</li><li>Playwright</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-08">Kudos · Daniel Lang +1 <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-08">
+          <div class="kudo-body">
+            <figure><blockquote><p>“Small or complex tasks, he usually exceeds expectations and delivers excellent quality on time.”</p></blockquote><figcaption><b>Daniel Lang</b><span>CEO, Mangomint</span></figcaption></figure>
+            <figure><blockquote><p>“Moiz is a talented, intelligent, and incredibly pragmatic developer. … He will find a way to get it done efficiently and with high quality.”</p></blockquote><figcaption><b>Dan Poineau</b><span>CTO, Mangomint</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case third rv">
@@ -590,6 +657,14 @@ textarea { resize: vertical; min-height: 170px; }
         <h3>A 3D avatar from a selfie, ready for demo day.</h3>
         <p>First-team engineer who led the architecture and deep technical work on the company’s Unity app for about a year: shaders, geometry algorithms, and UI on iOS and Android, with Docker and Kubernetes behind it.</p>
         <ul class="tags"><li>C#</li><li>Unity</li><li>Python</li><li>Kubernetes</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-09">Kudos · Kiran Bhat +1 <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-09">
+          <div class="kudo-body">
+            <figure><blockquote><p>“Moiz is a solid engineer and clear thinker. He architects, documents and writes really high quality production code.”</p></blockquote><figcaption><b>Kiran Bhat</b><span>Co-founder, Loom.ai</span></figcaption></figure>
+            <figure><blockquote><p>“This unity application was regarded as a great success, due in large part by Moiz’s talents and technical abilities.”</p></blockquote><figcaption><b>Andrew Johnson</b><span>Founder, Digital Rocket Science</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case third rv">
@@ -597,6 +672,13 @@ textarea { resize: vertical; min-height: 170px; }
         <h3>A studio storyboard tool, hardened into a product.</h3>
         <p>Back-end cleanup on FLIX across three platforms, and a re-engineered editorial workflow: custom MXF files with AAF wrappers and DNxHD encoding that drop straight into Avid.</p>
         <ul class="tags"><li>C/C++</li><li>Python</li><li>GStreamer</li><li>MXF</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-10">Kudos · Yiotis Katsambas <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-10">
+          <div class="kudo-body">
+            <figure><blockquote><p>“He is a coding machine that never fails to impress. Give him any task, small or large, simple or complex, and he will exceed any expectations in getting that problem resolved.”</p></blockquote><figcaption><b>Yiotis Katsambas</b><span>SVP of Technology, Skydance Animation</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case third rv">
@@ -604,6 +686,13 @@ textarea { resize: vertical; min-height: 170px; }
         <h3>APIs for moving money.</h3>
         <p>Extended the bank’s financial-instrument APIs with book transfers, wire transfers, and webhooks, and coached junior engineers in functional practice.</p>
         <ul class="tags"><li>Clojure</li><li>APIs</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-11">Kudos · Mike Clarke <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-11">
+          <div class="kudo-body">
+            <figure><blockquote><p>“‘10x engineers’ are rare to find; Moiz is one of them. … He made a huge and immediate impact on our platform from the moment he joined our team.”</p></blockquote><figcaption><b>Mike Clarke</b><span>Co-founder &amp; CTO, Modem</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <article class="case third rv">
@@ -611,6 +700,14 @@ textarea { resize: vertical; min-height: 170px; }
         <h3>A desktop-only site, made 95% mobile-friendly.</h3>
         <p>Senior full-stack engineering, done largely remotely, from UI detail to back-end architecture on Play, Slick, Postgres, Redis, and React.</p>
         <ul class="tags"><li>Scala</li><li>JavaScript</li><li>React</li><li>Postgres</li></ul>
+        <button class="kudo-btn" type="button" aria-expanded="false" aria-controls="kudo-12">Kudos · Daniel Lang +1 <span aria-hidden="true">↑</span></button>
+        <div class="kudo-panel" id="kudo-12">
+          <div class="kudo-body">
+            <figure><blockquote><p>“Small or complex tasks, he usually exceeds expectations and delivers excellent quality on time.”</p></blockquote><figcaption><b>Daniel Lang</b><span>CEO, Mangomint</span></figcaption></figure>
+            <figure><blockquote><p>“Moiz is an extraordinarily talented individual with a (very) broad skillset. Excellent communication skills, both written and verbal, a true asset to any team.”</p></blockquote><figcaption><b>Devon Stewart</b><span>Software Architect</span></figcaption></figure>
+          </div>
+          <button class="kudo-close" type="button">Back <span aria-hidden="true">↓</span></button>
+        </div>
       </article>
 
       <!-- NEW PROJECT TEMPLATE: copy, fill in, and uncomment when the music site is live.
@@ -649,40 +746,40 @@ textarea { resize: vertical; min-height: 170px; }
     </blockquote>
     <div class="quotes">
       <figure class="quote rv">
-        <blockquote><p>“‘10x engineers’ are rare to find; Moiz is one of them. … He made a huge and immediate impact on our platform from the moment he joined our team.”</p></blockquote>
-        <figcaption><b>Mike Clarke</b><span>Co-founder &amp; CTO, Modem</span></figcaption>
-      </figure>
-      <figure class="quote rv">
         <blockquote><p>“He is a coding machine that never fails to impress. Give him any task, small or large, simple or complex, and he will exceed any expectations in getting that problem resolved.”</p></blockquote>
         <figcaption><b>Yiotis Katsambas</b><span>SVP of Technology, Skydance Animation</span></figcaption>
       </figure>
       <figure class="quote rv">
-        <blockquote><p>“You ask him, he says 4 weeks, and after exactly 4 weeks or less, he is done with a solid and polished product.”</p></blockquote>
-        <figcaption><b>Ben Terhechte</b><span>Senior Director of Software Engineering, MoonPay Enterprise</span></figcaption>
-      </figure>
-      <figure class="quote rv">
-        <blockquote><p>“He is a masterful coder who combines a deep and wide skill set with a genuine commitment to delivering the highest quality work in a timely fashion.”</p></blockquote>
-        <figcaption><b>Drew Erhardt</b><span>Thriveport</span></figcaption>
+        <blockquote><p>“Small or complex tasks, he usually exceeds expectations and delivers excellent quality on time.”</p></blockquote>
+        <figcaption><b>Daniel Lang</b><span>CEO, Mangomint</span></figcaption>
       </figure>
       <figure class="quote rv">
         <blockquote><p>“Moiz is a solid engineer and clear thinker. He architects, documents and writes really high quality production code.”</p></blockquote>
         <figcaption><b>Kiran Bhat</b><span>Co-founder, Loom.ai</span></figcaption>
       </figure>
       <figure class="quote rv">
+        <blockquote><p>“‘10x engineers’ are rare to find; Moiz is one of them. … He made a huge and immediate impact on our platform from the moment he joined our team.”</p></blockquote>
+        <figcaption><b>Mike Clarke</b><span>Co-founder &amp; CTO, Modem</span></figcaption>
+      </figure>
+      <figure class="quote rv">
+        <blockquote><p>“Moiz is a senior developer that actually thinks about solutions before writing a single line of code. … He was able to prototype and bring to early alpha two different projects for us over the course of two weeks.”</p></blockquote>
+        <figcaption><b>Aaron Owen</b><span>Co-founder, Qudio &amp; Cinematiq</span></figcaption>
+      </figure>
+      <figure class="quote rv">
+        <blockquote><p>“You ask him, he says 4 weeks, and after exactly 4 weeks or less, he is done with a solid and polished product.”</p></blockquote>
+        <figcaption><b>Benedikt Terhechte</b><span>Senior Director of Software Engineering, MoonPay Enterprise</span></figcaption>
+      </figure>
+      <figure class="quote rv">
+        <blockquote><p>“He is a masterful coder who combines a deep and wide skill set with a genuine commitment to delivering the highest quality work in a timely fashion.”</p></blockquote>
+        <figcaption><b>Drew Erhardt</b><span>Co-founder, Thriveport</span></figcaption>
+      </figure>
+      <figure class="quote rv">
         <blockquote><p>“He created a solid application that was easy to integrate into our pipeline. His quick turnaround and excellent communication facilitated fast releases which kept production teams happy.”</p></blockquote>
         <figcaption><b>Rosa Camp</b><span>Senior Software Engineer, Sony Pictures Imageworks</span></figcaption>
       </figure>
       <figure class="quote rv">
-        <blockquote><p>“Moiz is a senior developer that actually thinks about solutions before writing a single line of code. … He was able to prototype and bring to early alpha two different projects for us over the course of two weeks.”</p></blockquote>
-        <figcaption><b>Aaron Owen</b><span>Qudio &amp; Cinematiq</span></figcaption>
-      </figure>
-      <figure class="quote rv">
         <blockquote><p>“The APIs he ended up writing are some of the cleanest I have worked with and integrated into our core quickly.”</p></blockquote>
-        <figcaption><b>Laszlo Sebo</b><span>Pipeline engineer</span></figcaption>
-      </figure>
-      <figure class="quote rv">
-        <blockquote><p>“Small or complex tasks, he usually exceeds expectations and delivers excellent quality on time.”</p></blockquote>
-        <figcaption><b>Daniel Lang</b><span>CEO, Mangomint</span></figcaption>
+        <figcaption><b>Laszlo Sebo</b><span>Pipeline engineer, Scanline VFX</span></figcaption>
       </figure>
     </div>
   </div>
@@ -870,6 +967,32 @@ textarea { resize: vertical; min-height: 170px; }
   }
   raf = requestAnimationFrame(loop);
 })();
+
+// kudos panels on work tiles
+document.querySelectorAll('.kudo-btn').forEach(function (btn) {
+  var card = btn.closest('.case'), close = card.querySelector('.kudo-close');
+  var body = card.querySelector('.kudo-body'), figs = body.querySelectorAll('figure');
+  if (card.classList.contains('third') && figs.length > 1) {
+    var at = 0, foot = document.createElement('div'), next = document.createElement('button');
+    foot.className = 'kudo-foot'; next.className = 'kudo-close kudo-next'; next.type = 'button';
+    close.parentNode.insertBefore(foot, close); foot.appendChild(close); foot.appendChild(next);
+    body.classList.add('cycle'); body.setAttribute('aria-live', 'polite');
+    var show = function () {
+      figs.forEach(function (f, i) { f.classList.toggle('on', i === at); });
+      next.textContent = 'Next ' + (at + 1) + '/' + figs.length + ' \u2192';
+    };
+    next.addEventListener('click', function () { at = (at + 1) % figs.length; show(); });
+    show();
+  }
+  function set(open) {
+    card.classList.toggle('kudo-open', open);
+    btn.setAttribute('aria-expanded', open);
+    (open ? close : btn).focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', function () { set(true); });
+  close.addEventListener('click', function () { set(false); });
+  card.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card.classList.contains('kudo-open')) set(false); });
+});
 </script>
 </body>
 </html>
