@@ -104,7 +104,8 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
   border-bottom: 1px solid var(--line);
 }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.nav .logo img { height: 30px; width: auto; }
+.nav .logo { flex: none; display: block; }
+.nav .logo img { height: 30px; width: auto; max-width: none; }
 .nav ul { list-style: none; display: flex; gap: clamp(16px, 2.6vw, 34px); margin: 0; padding: 0; align-items: center; }
 .nav a { text-decoration: none; font-size: 14.5px; color: var(--mute); transition: color .2s; }
 .nav a:hover { color: var(--ink); }
@@ -113,6 +114,7 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
 }
 .nav .cta:hover { color: var(--bg); background: #ffc670; }
 @media (max-width: 760px) { .nav li.opt { display: none; } }
+@media (max-width: 480px) { .eyebrow { font-size: 11px; letter-spacing: .1em; gap: 10px; } .eyebrow::before { width: 20px; } }
 
 /* hero ------------------------------------------------------------------- */
 
@@ -220,7 +222,8 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
 .tags li { font-family: var(--mono); font-size: 11.5px; color: var(--mute); padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; }
 .case a.more { color: var(--amber); font-size: 14.5px; text-decoration: none; margin-top: 18px; display: inline-block; font-weight: 500; }
 .case a.more:hover { text-decoration: underline; }
-.more-row { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.more-row { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; }
+.case .more-row a.more { margin-top: 0; }
 @media (max-width: 980px) { .case, .case.third { grid-column: span 3; } }
 @media (max-width: 680px) { .case, .case.third { grid-column: span 6; } }
 
@@ -254,13 +257,13 @@ h2 em, h1 em { font-style: normal; font-weight: inherit; color: var(--amber); }
 .clients .eyebrow { color: #a2560a; }
 .clients h2 em { color: #a2560a; }
 .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; font-size: 16px; }
-.logo { position: relative; height: 7.5em; overflow: hidden; }
-.logo img {
+.client { position: relative; height: 7.5em; overflow: hidden; }
+.client img {
   position: absolute; top: 50%; left: 50%; max-width: none; height: auto;
   mix-blend-mode: multiply; filter: grayscale(1) contrast(1.05); opacity: .78;
   transition: filter .25s, opacity .25s;
 }
-.logo:hover img { filter: none; opacity: 1; }
+.client:hover img { filter: none; opacity: 1; }
 @media (max-width: 900px) { .logos { font-size: 13px; } }
 @media (max-width: 600px) { .logos { grid-template-columns: repeat(2, 1fr); font-size: 12px; } }
 
@@ -349,7 +352,7 @@ textarea { resize: vertical; min-height: 170px; }
 
 .foot { padding: 44px 0; border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
-.foot img { height: 26px; width: auto; opacity: .85; }
+.foot img { height: 26px; width: auto; max-width: none; opacity: .85; }
 .foot p { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
 
 /* motion ----------------------------------------------------------------- */
@@ -626,22 +629,22 @@ textarea { resize: vertical; min-height: 170px; }
       <h2>In good <em>company.</em></h2>
     </div>
     <div class="logos rv">
-      <div class="logo"><img src="images/logos/sonyimageworks.png" alt="Sony Pictures Imageworks" loading="lazy" width="300" height="300" style="width:11.46em;transform:translate(-50%,-50%) translate(-0.02em,0.04em)"></div>
-      <div class="logo"><img src="images/logos/spa.png" alt="Sony Pictures Animation" loading="lazy" width="300" height="300" style="width:12.80em;transform:translate(-50%,-50%) translate(-0.04em,0.02em)"></div>
-      <div class="logo"><img src="images/logos/scanline.png" alt="Scanline VFX" loading="lazy" width="300" height="300" style="width:12.96em;transform:translate(-50%,-50%) translate(0.11em,-0.26em)"></div>
-      <div class="logo"><img src="images/logos/thefoundry.png" alt="The Foundry" loading="lazy" width="300" height="300" style="width:11.47em;transform:translate(-50%,-50%) translate(0.02em,0.04em)"></div>
-      <div class="logo"><img src="images/logos/svb.png" alt="Silicon Valley Bank" loading="lazy" width="300" height="300" style="width:8.33em;transform:translate(-50%,-50%) translate(0.01em,0.01em)"></div>
-      <div class="logo"><img src="images/logos/affirm.png" alt="Affirm" loading="lazy" width="300" height="300" style="width:11.78em;transform:translate(-50%,-50%) translate(0.02em,0.35em)"></div>
-      <div class="logo"><img src="images/logos/mangomint.png" alt="Mangomint" loading="lazy" width="300" height="300" style="width:13.39em;transform:translate(-50%,-50%) translate(0.16em,-0.16em)"></div>
-      <div class="logo"><img src="images/logos/sfmta.png" alt="San Francisco Municipal Transportation Agency" loading="lazy" width="300" height="300" style="width:5.25em;transform:translate(-50%,-50%) translate(0.02em,0.01em)"></div>
-      <div class="logo"><img src="images/logos/loomai.png" alt="Loom.ai" loading="lazy" width="300" height="300" style="width:12.70em;transform:translate(-50%,-50%) translate(0.00em,0.00em)"></div>
-      <div class="logo"><img src="images/logos/anheuserbusch.png" alt="Anheuser-Busch" loading="lazy" width="300" height="300" style="width:5.73em;transform:translate(-50%,-50%) translate(0.01em,0.02em)"></div>
-      <div class="logo"><img src="images/logos/charmgames.png" alt="Charm Games" loading="lazy" width="300" height="300" style="width:5.54em;transform:translate(-50%,-50%) translate(0.00em,0.02em)"></div>
-      <div class="logo"><img src="images/logos/qudio.png" alt="Qudio" loading="lazy" width="300" height="300" style="width:11.67em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
-      <div class="logo"><img src="images/logos/wellguage.png" alt="WellGauge" loading="lazy" width="300" height="300" style="width:12.75em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
-      <div class="logo"><img src="images/logos/thriveport.png" alt="Thriveport" loading="lazy" width="300" height="300" style="width:12.65em;transform:translate(-50%,-50%) translate(0.11em,-0.17em)"></div>
-      <div class="logo"><img src="images/logos/cinematiq.png" alt="Cinematiq" loading="lazy" width="300" height="300" style="width:12.55em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
-      <div class="logo"><img src="images/logos/exactdrive.png" alt="ExactDrive" loading="lazy" width="300" height="300" style="width:12.85em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
+      <div class="client"><img src="images/logos/sonyimageworks.png" alt="Sony Pictures Imageworks" loading="lazy" width="300" height="300" style="width:11.46em;transform:translate(-50%,-50%) translate(-0.02em,0.04em)"></div>
+      <div class="client"><img src="images/logos/spa.png" alt="Sony Pictures Animation" loading="lazy" width="300" height="300" style="width:12.80em;transform:translate(-50%,-50%) translate(-0.04em,0.02em)"></div>
+      <div class="client"><img src="images/logos/scanline.png" alt="Scanline VFX" loading="lazy" width="300" height="300" style="width:12.96em;transform:translate(-50%,-50%) translate(0.11em,-0.26em)"></div>
+      <div class="client"><img src="images/logos/thefoundry.png" alt="The Foundry" loading="lazy" width="300" height="300" style="width:11.47em;transform:translate(-50%,-50%) translate(0.02em,0.04em)"></div>
+      <div class="client"><img src="images/logos/svb.png" alt="Silicon Valley Bank" loading="lazy" width="300" height="300" style="width:8.33em;transform:translate(-50%,-50%) translate(0.01em,0.01em)"></div>
+      <div class="client"><img src="images/logos/affirm.png" alt="Affirm" loading="lazy" width="300" height="300" style="width:11.78em;transform:translate(-50%,-50%) translate(0.02em,0.35em)"></div>
+      <div class="client"><img src="images/logos/mangomint.png" alt="Mangomint" loading="lazy" width="300" height="300" style="width:13.39em;transform:translate(-50%,-50%) translate(0.16em,-0.16em)"></div>
+      <div class="client"><img src="images/logos/sfmta.png" alt="San Francisco Municipal Transportation Agency" loading="lazy" width="300" height="300" style="width:5.25em;transform:translate(-50%,-50%) translate(0.02em,0.01em)"></div>
+      <div class="client"><img src="images/logos/loomai.png" alt="Loom.ai" loading="lazy" width="300" height="300" style="width:12.70em;transform:translate(-50%,-50%) translate(0.00em,0.00em)"></div>
+      <div class="client"><img src="images/logos/anheuserbusch.png" alt="Anheuser-Busch" loading="lazy" width="300" height="300" style="width:5.73em;transform:translate(-50%,-50%) translate(0.01em,0.02em)"></div>
+      <div class="client"><img src="images/logos/charmgames.png" alt="Charm Games" loading="lazy" width="300" height="300" style="width:5.54em;transform:translate(-50%,-50%) translate(0.00em,0.02em)"></div>
+      <div class="client"><img src="images/logos/qudio.png" alt="Qudio" loading="lazy" width="300" height="300" style="width:11.67em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
+      <div class="client"><img src="images/logos/wellguage.png" alt="WellGauge" loading="lazy" width="300" height="300" style="width:12.75em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
+      <div class="client"><img src="images/logos/thriveport.png" alt="Thriveport" loading="lazy" width="300" height="300" style="width:12.65em;transform:translate(-50%,-50%) translate(0.11em,-0.17em)"></div>
+      <div class="client"><img src="images/logos/cinematiq.png" alt="Cinematiq" loading="lazy" width="300" height="300" style="width:12.55em;transform:translate(-50%,-50%) translate(-0.08em,0.02em)"></div>
+      <div class="client"><img src="images/logos/exactdrive.png" alt="ExactDrive" loading="lazy" width="300" height="300" style="width:12.85em;transform:translate(-50%,-50%) translate(0.02em,0.02em)"></div>
     </div>
   </div>
 </section>
